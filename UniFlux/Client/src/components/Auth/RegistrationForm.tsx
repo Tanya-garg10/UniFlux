@@ -2,6 +2,11 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Eye, EyeOff, GraduationCap, User, Users } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
+<<<<<<< HEAD
+=======
+// 1. Added i18n import
+import { useTranslation } from "react-i18next";
+>>>>>>> i18n-feature
 
 interface FormData {
   name: string;
@@ -18,6 +23,12 @@ const RegistrationForm: React.FC = () => {
   const { role } = useParams<{ role: string }>();
   const { register } = useApp();
   const navigate = useNavigate();
+<<<<<<< HEAD
+=======
+  // 2. Initialize translation hook
+  const { t } = useTranslation();
+
+>>>>>>> i18n-feature
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -33,10 +44,18 @@ const RegistrationForm: React.FC = () => {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
+<<<<<<< HEAD
   const roleConfig = {
     student: { title: 'Student', icon: GraduationCap, color: 'blue' },
     teacher: { title: 'Teacher', icon: User, color: 'green' },
     hod: { title: 'HOD', icon: Users, color: 'purple' }
+=======
+  // 3. Localized Role Configuration
+  const roleConfig = {
+    student: { title: t('role_student'), icon: GraduationCap, color: 'blue' },
+    teacher: { title: t('role_teacher'), icon: User, color: 'green' },
+    hod: { title: t('role_hod'), icon: Users, color: 'purple' }
+>>>>>>> i18n-feature
   };
 
   const currentRole = roleConfig[role as keyof typeof roleConfig] || roleConfig.student;
@@ -46,12 +65,20 @@ const RegistrationForm: React.FC = () => {
     setError('');
 
     if (formData.password !== formData.confirmPassword) {
+<<<<<<< HEAD
       setError('Passwords do not match');
+=======
+      setError(t('error_passwords_mismatch'));
+>>>>>>> i18n-feature
       return;
     }
 
     if (formData.password.length < 6) {
+<<<<<<< HEAD
       setError('Password must be at least 6 characters long');
+=======
+      setError(t('error_password_too_short'));
+>>>>>>> i18n-feature
       return;
     }
 
@@ -74,10 +101,17 @@ const RegistrationForm: React.FC = () => {
       if (success) {
         navigate('/dashboard');
       } else {
+<<<<<<< HEAD
         setError('Registration failed. Please try again.');
       }
     } catch (err) {
       setError('Registration failed. Please try again.');
+=======
+        setError(t('error_registration_failed'));
+      }
+    } catch (err) {
+      setError(t('error_registration_failed'));
+>>>>>>> i18n-feature
       console.error('Registration error:', err);
     } finally {
       setIsLoading(false);
@@ -92,7 +126,10 @@ const RegistrationForm: React.FC = () => {
     }));
   };
 
+<<<<<<< HEAD
   // Get the appropriate icon based on the role
+=======
+>>>>>>> i18n-feature
   const RoleIcon = currentRole.icon;
 
   return (
@@ -103,10 +140,17 @@ const RegistrationForm: React.FC = () => {
             <RoleIcon className="h-8 w-8 text-white" />
           </div>
           <h2 className="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
+<<<<<<< HEAD
             Register as {currentRole.title}
           </h2>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
             Create your {currentRole.title.toLowerCase()} account
+=======
+            {t('register_as_title', { role: currentRole.title })}
+          </h2>
+          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            {t('create_account_desc', { role: currentRole.title.toLowerCase() })}
+>>>>>>> i18n-feature
           </p>
         </div>
 
@@ -121,7 +165,11 @@ const RegistrationForm: React.FC = () => {
             <div className="space-y-4">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+<<<<<<< HEAD
                   Full Name
+=======
+                  {t('full_name')}
+>>>>>>> i18n-feature
                 </label>
                 <input
                   id="name"
@@ -131,13 +179,21 @@ const RegistrationForm: React.FC = () => {
                   value={formData.name}
                   onChange={handleChange}
                   className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white"
+<<<<<<< HEAD
                   placeholder="Enter your full name"
+=======
+                  placeholder={t('enter_full_name')}
+>>>>>>> i18n-feature
                 />
               </div>
 
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+<<<<<<< HEAD
                   Email Address
+=======
+                  {t('email_address')}
+>>>>>>> i18n-feature
                 </label>
                 <input
                   id="email"
@@ -147,13 +203,21 @@ const RegistrationForm: React.FC = () => {
                   value={formData.email}
                   onChange={handleChange}
                   className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white"
+<<<<<<< HEAD
                   placeholder="Enter your email"
+=======
+                  placeholder={t('enter_email')}
+>>>>>>> i18n-feature
                 />
               </div>
 
               <div>
                 <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+<<<<<<< HEAD
                   Password
+=======
+                  {t('password')}
+>>>>>>> i18n-feature
                 </label>
                 <div className="mt-1 relative">
                   <input
@@ -164,7 +228,11 @@ const RegistrationForm: React.FC = () => {
                     value={formData.password}
                     onChange={handleChange}
                     className="block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white"
+<<<<<<< HEAD
                     placeholder="Enter your password"
+=======
+                    placeholder={t('enter_password')}
+>>>>>>> i18n-feature
                   />
                   <button
                     type="button"
@@ -182,7 +250,11 @@ const RegistrationForm: React.FC = () => {
 
               <div>
                 <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+<<<<<<< HEAD
                   Confirm Password
+=======
+                  {t('confirm_password')}
+>>>>>>> i18n-feature
                 </label>
                 <div className="mt-1 relative">
                   <input
@@ -193,7 +265,11 @@ const RegistrationForm: React.FC = () => {
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     className="block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white"
+<<<<<<< HEAD
                     placeholder="Confirm your password"
+=======
+                    placeholder={t('confirm_your_password')}
+>>>>>>> i18n-feature
                   />
                   <button
                     type="button"
@@ -211,7 +287,11 @@ const RegistrationForm: React.FC = () => {
 
               <div>
                 <label htmlFor="department" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+<<<<<<< HEAD
                   Department
+=======
+                  {t('department')}
+>>>>>>> i18n-feature
                 </label>
                 <input
                   id="department"
@@ -221,7 +301,11 @@ const RegistrationForm: React.FC = () => {
                   value={formData.department}
                   onChange={handleChange}
                   className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white"
+<<<<<<< HEAD
                   placeholder="Enter your department"
+=======
+                  placeholder={t('enter_department')}
+>>>>>>> i18n-feature
                 />
               </div>
 
@@ -229,7 +313,11 @@ const RegistrationForm: React.FC = () => {
                 <>
                   <div>
                     <label htmlFor="rollNumber" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+<<<<<<< HEAD
                       Roll Number
+=======
+                      {t('roll_number')}
+>>>>>>> i18n-feature
                     </label>
                     <input
                       id="rollNumber"
@@ -239,13 +327,21 @@ const RegistrationForm: React.FC = () => {
                       value={formData.rollNumber || ''}
                       onChange={handleChange}
                       className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white"
+<<<<<<< HEAD
                       placeholder="Enter your roll number"
+=======
+                      placeholder={t('enter_roll_number')}
+>>>>>>> i18n-feature
                     />
                   </div>
 
                   <div>
                     <label htmlFor="registrationNo" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+<<<<<<< HEAD
                       Registration Number
+=======
+                      {t('registration_number')}
+>>>>>>> i18n-feature
                     </label>
                     <input
                       id="registrationNo"
@@ -255,13 +351,21 @@ const RegistrationForm: React.FC = () => {
                       value={formData.registrationNo || ''}
                       onChange={handleChange}
                       className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white"
+<<<<<<< HEAD
                       placeholder="Enter your registration number"
+=======
+                      placeholder={t('enter_registration_number')}
+>>>>>>> i18n-feature
                     />
                   </div>
 
                   <div>
                     <label htmlFor="semester" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+<<<<<<< HEAD
                       Semester
+=======
+                      {t('semester')}
+>>>>>>> i18n-feature
                     </label>
                     <select
                       id="semester"
@@ -286,16 +390,26 @@ const RegistrationForm: React.FC = () => {
                 disabled={isLoading}
                 className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
+<<<<<<< HEAD
                 {isLoading ? 'Registering...' : `Register as ${currentRole.title}`}
+=======
+                {isLoading ? t('registering') : t('register_button', { role: currentRole.title })}
+>>>>>>> i18n-feature
               </button>
             </div>
           </div>
 
           <div className="text-center">
             <p className="text-sm text-gray-600 dark:text-gray-400">
+<<<<<<< HEAD
               Already have an account?{' '}
               <a href="/login" className="font-medium text-primary-600 hover:text-primary-500">
                 Sign in
+=======
+              {t('already_have_account')}{' '}
+              <a href="/login" className="font-medium text-primary-600 hover:text-primary-500">
+                {t('sign_in')}
+>>>>>>> i18n-feature
               </a>
             </p>
           </div>

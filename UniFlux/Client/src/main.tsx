@@ -1,6 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.tsx';
+<<<<<<< HEAD
+=======
+import "./i18n";
+>>>>>>> i18n-feature
 import { AppProvider } from './context/AppContext.tsx';
 import { ToastProvider } from './context/ToastContext.tsx';
 

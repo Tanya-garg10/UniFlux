@@ -1,6 +1,11 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { Bell, Moon, Sun, User, LogOut, Menu } from 'lucide-react';
+<<<<<<< HEAD
+=======
+// 1. Added Import
+import LanguageSwitcher from "./LanguageSwitcher";
+>>>>>>> i18n-feature
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -8,9 +13,13 @@ interface HeaderProps {
   isSidebarCollapsed?: boolean;
 }
 
+<<<<<<< HEAD
 
 const Header: React.FC<HeaderProps> = ({ onMenuClick, onToggleSidebar, isSidebarCollapsed }) => {
 
+=======
+const Header: React.FC<HeaderProps> = ({ onMenuClick, onToggleSidebar, isSidebarCollapsed }) => {
+>>>>>>> i18n-feature
   const { currentUser, logout, darkMode, toggleDarkMode, notices } = useApp();
   const [showProfile, setShowProfile] = React.useState(false);
   const [showNotifications, setShowNotifications] = React.useState(false);
@@ -21,7 +30,10 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick, onToggleSidebar, isSidebar
     <header className="bg-white dark:bg-gray-800 shadow-lg border-b border-gray-200 dark:border-gray-700">
       <div className="px-1 sm:px-1 lg:px-1">
         <div className="flex justify-between items-center h-16">
+<<<<<<< HEAD
 
+=======
+>>>>>>> i18n-feature
           <div className="flex items-center">
             {/* Desktop Sidebar Toggle */}
             <button
@@ -50,10 +62,17 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick, onToggleSidebar, isSidebar
             </div>
           </div>
 
+<<<<<<< HEAD
 
 
 
           <div className="flex items-center space-x-4">
+=======
+          <div className="flex items-center space-x-4">
+            {/* 2. Language Switcher added here */}
+            <LanguageSwitcher />
+
+>>>>>>> i18n-feature
             {/* Dark Mode Toggle */}
             <button
               onClick={toggleDarkMode}

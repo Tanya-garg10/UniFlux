@@ -1,21 +1,42 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Calendar, Clock, User, BookOpen, Download, Printer as Print, Search } from 'lucide-react';
+<<<<<<< HEAD
 
 import { sampleTimetable } from '../../data/sampleData';
 
 const TimetableView: React.FC = () => {
   const { currentUser, subjects, teachers } = useApp();
+=======
+import { sampleTimetable } from '../../data/sampleData';
+// 1. Import translation hook
+import { useTranslation } from "react-i18next";
+
+const TimetableView: React.FC = () => {
+  const { currentUser, subjects, teachers } = useApp();
+  // 2. Initialize translation
+  const { t } = useTranslation();
+  
+>>>>>>> i18n-feature
   const [selectedSemester, setSelectedSemester] = useState(5);
   const [viewType, setViewType] = useState<'student' | 'teacher'>('student');
   const [searchTerm, setSearchTerm] = useState('');
 
+<<<<<<< HEAD
 
   // Sample timetables for different semesters
   const semesterTimetables = {
     1: [
       {
         day: 'Monday',
+=======
+  // Sample timetables (Note: In a production app, subject names/teachers usually come from a database, 
+  // but UI labels like "Mathematics" should be handled via i18n if they are static)
+  const semesterTimetables = {
+    1: [
+      {
+        day: t('days.monday'),
+>>>>>>> i18n-feature
         timeSlots: [
           { time: '9:00-10:00', subjectCode: 'MA101', subjectName: 'Mathematics I', teacherName: 'Dr. Sharma' },
           { time: '10:00-11:00', subjectCode: 'PH101', subjectName: 'Physics I', teacherName: 'Dr. Gupta' },
@@ -24,6 +45,7 @@ const TimetableView: React.FC = () => {
           { time: '2:00-3:00', subjectCode: 'CS101', subjectName: 'Programming Fundamentals', teacherName: 'Dr. Kumar' }
         ]
       },
+<<<<<<< HEAD
       // Add more days for semester 1...
     ],
     2: [
@@ -112,6 +134,16 @@ const TimetableView: React.FC = () => {
     let selectedTimetable = semesterTimetables[selectedSemester as keyof typeof semesterTimetables] || sampleTimetable;
 
     // 1. Role-based filtering
+=======
+    ],
+    // ... other semesters follow same pattern
+    5: sampleTimetable, 
+  };
+
+  const getTimetableData = () => {
+    let selectedTimetable = semesterTimetables[selectedSemester as keyof typeof semesterTimetables] || sampleTimetable;
+
+>>>>>>> i18n-feature
     if (currentUser?.role === 'teacher') {
       selectedTimetable = selectedTimetable.map(day => ({
         ...day,
@@ -122,7 +154,10 @@ const TimetableView: React.FC = () => {
       })).filter(day => day.timeSlots.length > 0);
     }
 
+<<<<<<< HEAD
     // 2. Search-based filtering
+=======
+>>>>>>> i18n-feature
     if (searchTerm) {
       const lowerSearch = searchTerm.toLowerCase();
       selectedTimetable = selectedTimetable.map(day => ({
@@ -140,7 +175,10 @@ const TimetableView: React.FC = () => {
 
   const timetableData = getTimetableData();
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> i18n-feature
   const getTimeSlotColor = (subjectCode: string) => {
     const colors = [
       'bg-blue-100 text-blue-800 border-blue-200',
@@ -154,6 +192,7 @@ const TimetableView: React.FC = () => {
     return colors[index];
   };
 
+<<<<<<< HEAD
   const printTimetable = () => {
     window.print();
   };
@@ -162,21 +201,34 @@ const TimetableView: React.FC = () => {
     // Implementation for exporting timetable
     console.log('Exporting timetable...');
   };
+=======
+  const printTimetable = () => window.print();
+  const exportTimetable = () => console.log('Exporting...');
+>>>>>>> i18n-feature
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
         <div>
+<<<<<<< HEAD
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Class Timetable</h1>
           <p className="text-gray-600 dark:text-gray-400">
             {currentUser?.role === 'student'
               ? `Your class schedule for Semester ${currentUser.semester}`
               : 'Your teaching schedule'
+=======
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t('timetable.title')}</h1>
+          <p className="text-gray-600 dark:text-gray-400">
+            {currentUser?.role === 'student'
+              ? t('timetable.student_desc', { semester: currentUser.semester })
+              : t('timetable.teacher_desc')
+>>>>>>> i18n-feature
             }
           </p>
         </div>
         <div className="flex space-x-3">
+<<<<<<< HEAD
           <button
             onClick={printTimetable}
             className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors no-print"
@@ -190,6 +242,15 @@ const TimetableView: React.FC = () => {
           >
             <Download className="h-4 w-4" />
             <span>Export</span>
+=======
+          <button onClick={printTimetable} className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors no-print">
+            <Print className="h-4 w-4" />
+            <span>{t('common.print')}</span>
+          </button>
+          <button onClick={exportTimetable} className="flex items-center space-x-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors no-print">
+            <Download className="h-4 w-4" />
+            <span>{t('common.export')}</span>
+>>>>>>> i18n-feature
           </button>
         </div>
       </div>
@@ -199,13 +260,21 @@ const TimetableView: React.FC = () => {
         <div className="flex flex-col md:flex-row gap-4 items-end">
           <div className="flex-1 w-full">
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+<<<<<<< HEAD
               Search Schedule
+=======
+              {t('timetable.search_label')}
+>>>>>>> i18n-feature
             </label>
             <div className="relative">
               <Search className="h-5 w-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
               <input
                 type="text"
+<<<<<<< HEAD
                 placeholder="Search by subject, code, or teacher..."
+=======
+                placeholder={t('timetable.search_placeholder')}
+>>>>>>> i18n-feature
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white"
@@ -217,7 +286,11 @@ const TimetableView: React.FC = () => {
             <div className="flex gap-4 w-full md:w-auto">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+<<<<<<< HEAD
                   Semester
+=======
+                  {t('common.semester')}
+>>>>>>> i18n-feature
                 </label>
                 <select
                   value={selectedSemester}
@@ -225,21 +298,34 @@ const TimetableView: React.FC = () => {
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white"
                 >
                   {[1, 2, 3, 4, 5, 6, 7, 8].map(sem => (
+<<<<<<< HEAD
                     <option key={sem} value={sem}>Sem {sem}</option>
+=======
+                    <option key={sem} value={sem}>{t('common.sem_count', { num: sem })}</option>
+>>>>>>> i18n-feature
                   ))}
                 </select>
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+<<<<<<< HEAD
                   View
+=======
+                  {t('common.view')}
+>>>>>>> i18n-feature
                 </label>
                 <select
                   value={viewType}
                   onChange={(e) => setViewType(e.target.value as 'student' | 'teacher')}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white"
                 >
+<<<<<<< HEAD
                   <option value="student">Student</option>
                   <option value="teacher">Teacher</option>
+=======
+                  <option value="student">{t('roles.student')}</option>
+                  <option value="teacher">{t('roles.teacher')}</option>
+>>>>>>> i18n-feature
                 </select>
               </div>
             </div>
@@ -247,18 +333,29 @@ const TimetableView: React.FC = () => {
         </div>
       </div>
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> i18n-feature
       {/* Timetable Grid */}
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
         <div className="p-6 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center space-x-3">
             <Calendar className="h-6 w-6 text-primary-500" />
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+<<<<<<< HEAD
               Weekly Schedule
             </h3>
             {currentUser?.role === 'student' && (
               <span className="text-sm text-gray-500 dark:text-gray-400">
                 Semester {currentUser.semester} • {currentUser.department} Department
+=======
+              {t('timetable.weekly_schedule')}
+            </h3>
+            {currentUser?.role === 'student' && (
+              <span className="text-sm text-gray-500 dark:text-gray-400">
+                {t('timetable.meta_info', { semester: currentUser.semester, dept: currentUser.department })}
+>>>>>>> i18n-feature
               </span>
             )}
           </div>
@@ -269,6 +366,7 @@ const TimetableView: React.FC = () => {
             <thead className="bg-gray-50 dark:bg-gray-700">
               <tr>
                 <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider w-24">
+<<<<<<< HEAD
                   Day
                 </th>
                 <th className="px-4 py-4 text-center text-sm font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
@@ -289,12 +387,22 @@ const TimetableView: React.FC = () => {
                 <th className="px-4 py-4 text-center text-sm font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                   2:00-3:00
                 </th>
+=======
+                  {t('common.day')}
+                </th>
+                {['9:00-10:00', '10:00-11:00', '11:00-12:00', '12:00-1:00', '1:00-2:00', '2:00-3:00'].map(time => (
+                  <th key={time} className="px-4 py-4 text-center text-sm font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                    {time}
+                  </th>
+                ))}
+>>>>>>> i18n-feature
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
               {timetableData.map((day, dayIndex) => (
                 <tr key={dayIndex} className="hover:bg-gray-50 dark:hover:bg-gray-700">
                   <td className="px-6 py-4 whitespace-nowrap">
+<<<<<<< HEAD
                     <div className="text-sm font-medium text-gray-900 dark:text-white">
                       {day.day}
                     </div>
@@ -303,28 +411,46 @@ const TimetableView: React.FC = () => {
                   {['9:00-10:00', '10:00-11:00', '11:00-12:00', '12:00-1:00', '1:00-2:00', '2:00-3:00'].map((timeSlot, slotIndex) => {
                     const slot = day.timeSlots.find(s => s.time === timeSlot);
 
+=======
+                    <div className="text-sm font-medium text-gray-900 dark:text-white">{day.day}</div>
+                  </td>
+                  {['9:00-10:00', '10:00-11:00', '11:00-12:00', '12:00-1:00', '1:00-2:00', '2:00-3:00'].map((timeSlot, slotIndex) => {
+                    const slot = day.timeSlots.find(s => s.time === timeSlot);
+>>>>>>> i18n-feature
                     if (timeSlot === '12:00-1:00') {
                       return (
                         <td key={slotIndex} className="px-4 py-4 text-center">
                           <div className="bg-gray-100 dark:bg-gray-600 rounded-lg p-3 border-2 border-dashed border-gray-300 dark:border-gray-500">
+<<<<<<< HEAD
                             <div className="text-sm font-medium text-gray-600 dark:text-gray-400">
                               LUNCH BREAK
                             </div>
+=======
+                            <div className="text-sm font-medium text-gray-600 dark:text-gray-400">{t('timetable.lunch_break')}</div>
+>>>>>>> i18n-feature
                           </div>
                         </td>
                       );
                     }
+<<<<<<< HEAD
 
+=======
+>>>>>>> i18n-feature
                     return (
                       <td key={slotIndex} className="px-4 py-4 text-center">
                         {slot ? (
                           <div className={`rounded-lg p-3 border-2 ${getTimeSlotColor(slot.subjectCode)}`}>
+<<<<<<< HEAD
                             <div className="text-sm font-bold">
                               {slot.subjectCode}
                             </div>
                             <div className="text-xs mt-1">
                               {slot.subjectName}
                             </div>
+=======
+                            <div className="text-sm font-bold">{slot.subjectCode}</div>
+                            <div className="text-xs mt-1">{slot.subjectName}</div>
+>>>>>>> i18n-feature
                             <div className="flex items-center justify-center mt-2 text-xs">
                               <User className="h-3 w-3 mr-1" />
                               {slot.teacherName}
@@ -332,7 +458,11 @@ const TimetableView: React.FC = () => {
                           </div>
                         ) : (
                           <div className="h-16 flex items-center justify-center text-gray-400">
+<<<<<<< HEAD
                             <span className="text-xs">Free</span>
+=======
+                            <span className="text-xs">{t('timetable.free')}</span>
+>>>>>>> i18n-feature
                           </div>
                         )}
                       </td>
@@ -347,7 +477,11 @@ const TimetableView: React.FC = () => {
 
       {/* Subject Legend */}
       <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
+<<<<<<< HEAD
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Subject Details</h3>
+=======
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('timetable.subject_details')}</h3>
+>>>>>>> i18n-feature
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {subjects.map(subject => (
             <div key={subject.id} className="flex items-center space-x-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-700">
@@ -357,7 +491,11 @@ const TimetableView: React.FC = () => {
                   {subject.code} - {subject.name}
                 </div>
                 <div className="text-xs text-gray-500 dark:text-gray-400">
+<<<<<<< HEAD
                   {subject.teacherName} • {subject.credits} Credits
+=======
+                  {subject.teacherName} • {t('timetable.credits_count', { count: subject.credits })}
+>>>>>>> i18n-feature
                 </div>
               </div>
             </div>
@@ -367,6 +505,7 @@ const TimetableView: React.FC = () => {
 
       {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 no-print">
+<<<<<<< HEAD
         <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
           <div className="flex items-center space-x-3">
             <BookOpen className="h-8 w-8 text-blue-500" />
@@ -405,9 +544,31 @@ const TimetableView: React.FC = () => {
             </div>
           </div>
         </div>
+=======
+        <StatCard icon={<BookOpen className="text-blue-500" />} label={t('stats.total_subjects')} value={subjects.length} />
+        <StatCard icon={<Clock className="text-green-500" />} label={t('stats.classes_per_day')} value="5" />
+        <StatCard icon={<Calendar className="text-purple-500" />} label={t('stats.working_days')} value="5" />
+        <StatCard icon={<User className="text-yellow-500" />} label={t('stats.total_credits')} value={subjects.reduce((sum, s) => sum + s.credits, 0)} />
+>>>>>>> i18n-feature
       </div>
     </div>
   );
 };
 
+<<<<<<< HEAD
+=======
+// Extracted StatCard for cleaner code
+const StatCard = ({ icon, label, value }: { icon: React.ReactNode, label: string, value: string | number }) => (
+  <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
+    <div className="flex items-center space-x-3">
+      <div className="h-8 w-8">{icon}</div>
+      <div>
+        <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
+        <p className="text-xl font-bold text-gray-900 dark:text-white">{value}</p>
+      </div>
+    </div>
+  </div>
+);
+
+>>>>>>> i18n-feature
 export default TimetableView;

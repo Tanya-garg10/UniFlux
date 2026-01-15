@@ -2,9 +2,19 @@ import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { Users, GraduationCap, BookOpen, TrendingUp, Award, UserCheck, Settings, MessageSquare } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from 'recharts';
+<<<<<<< HEAD
 
 const HODDashboard: React.FC = () => {
   const { currentUser, students, teachers, subjects, attendance, marks, grievances, notices } = useApp();
+=======
+// 1. Added i18n import
+import { useTranslation } from "react-i18next";
+
+const HODDashboard: React.FC = () => {
+  const { currentUser, students, teachers, subjects, attendance, marks, grievances, notices } = useApp();
+  // 2. Initialize translation hook
+  const { t } = useTranslation();
+>>>>>>> i18n-feature
 
   // Filter data for current department
   const departmentStudents = students.filter(s => s.department === currentUser?.department);
@@ -55,6 +65,7 @@ const HODDashboard: React.FC = () => {
     { name: 'F', value: departmentMarks.filter(m => m.grade === 'F').length, color: '#6B7280' }
   ].filter(grade => grade.value > 0);
 
+<<<<<<< HEAD
   // Performance trend (mock data)
   const performanceTrend = [
     { month: 'Sep', average: 78, attendance: 82 },
@@ -71,6 +82,25 @@ const HODDashboard: React.FC = () => {
     { title: 'Avg Attendance', value: `${attendancePercentage}%`, icon: UserCheck, color: 'bg-yellow-500', change: '+3%' },
     { title: 'Avg CGPA', value: avgCGPA.toFixed(2), icon: Award, color: 'bg-indigo-500', change: '+0.2' },
     { title: 'Pass Rate', value: `${passPercentage}%`, icon: TrendingUp, color: 'bg-red-500', change: '+8%' }
+=======
+  // Performance trend
+  const performanceTrend = [
+    { month: t('month_sep'), average: 78, attendance: 82 },
+    { month: t('month_oct'), average: 82, attendance: 85 },
+    { month: t('month_nov'), average: 79, attendance: 80 },
+    { month: t('month_dec'), average: 85, attendance: 88 },
+    { month: t('month_jan'), average: 87, attendance: 90 }
+  ];
+
+  // 3. Localized Stats Labels
+  const stats = [
+    { title: t('total_students'), value: totalStudents, icon: Users, color: 'bg-blue-500', change: '+5%' },
+    { title: t('total_teachers'), value: totalTeachers, icon: GraduationCap, color: 'bg-green-500', change: '+2%' },
+    { title: t('total_subjects'), value: totalSubjects, icon: BookOpen, color: 'bg-purple-500', change: '0%' },
+    { title: t('avg_attendance'), value: `${attendancePercentage}%`, icon: UserCheck, color: 'bg-yellow-500', change: '+3%' },
+    { title: t('avg_cgpa'), value: avgCGPA.toFixed(2), icon: Award, color: 'bg-indigo-500', change: '+0.2' },
+    { title: t('pass_rate'), value: `${passPercentage}%`, icon: TrendingUp, color: 'bg-red-500', change: '+8%' }
+>>>>>>> i18n-feature
   ];
 
   const pendingGrievances = grievances.filter(g => g.status === 'pending').length;
@@ -80,6 +110,7 @@ const HODDashboard: React.FC = () => {
     <div className="space-y-6 animate-fade-in">
       {/* Welcome Section */}
       <div className="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-xl p-6 text-white">
+<<<<<<< HEAD
         <h1 className="text-2xl font-bold mb-2">Welcome back, {currentUser?.name}!</h1>
         <p className="opacity-90">Department overview and management dashboard for {currentUser?.department} Department.</p>
         <div className="mt-4 flex items-center space-x-4">
@@ -88,6 +119,16 @@ const HODDashboard: React.FC = () => {
           </div>
           <div className="bg-white/20 rounded-lg px-3 py-1">
             <span className="text-sm">Role: Head of Department</span>
+=======
+        <h1 className="text-2xl font-bold mb-2">{t('welcome_back')}, {currentUser?.name}!</h1>
+        <p className="opacity-90">{t('hod_dashboard_subtitle', { department: currentUser?.department })}</p>
+        <div className="mt-4 flex items-center space-x-4">
+          <div className="bg-white/20 rounded-lg px-3 py-1">
+            <span className="text-sm">{t('department')}: {currentUser?.department}</span>
+          </div>
+          <div className="bg-white/20 rounded-lg px-3 py-1">
+            <span className="text-sm">{t('role_hod')}</span>
+>>>>>>> i18n-feature
           </div>
         </div>
       </div>
@@ -102,7 +143,11 @@ const HODDashboard: React.FC = () => {
                 <div>
                   <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{stat.title}</p>
                   <p className="text-2xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
+<<<<<<< HEAD
                   <p className="text-sm text-green-600 mt-1">{stat.change} from last month</p>
+=======
+                  <p className="text-sm text-green-600 mt-1">{stat.change} {t('from_last_month')}</p>
+>>>>>>> i18n-feature
                 </div>
                 <div className={`p-3 rounded-lg ${stat.color}`}>
                   <Icon className="h-6 w-6 text-white" />
@@ -117,21 +162,33 @@ const HODDashboard: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Subject Performance */}
         <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
+<<<<<<< HEAD
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Subject Performance Overview</h3>
+=======
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('subject_performance_overview')}</h3>
+>>>>>>> i18n-feature
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={subjectPerformance}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" />
               <YAxis />
               <Tooltip />
+<<<<<<< HEAD
               <Bar dataKey="avgMarks" fill="#3B82F6" name="Average Marks" />
+=======
+              <Bar dataKey="avgMarks" fill="#3B82F6" name={t('avg_marks')} />
+>>>>>>> i18n-feature
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         {/* Grade Distribution */}
         <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
+<<<<<<< HEAD
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Grade Distribution</h3>
+=======
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('grade_distribution')}</h3>
+>>>>>>> i18n-feature
           {gradeDistribution.length > 0 ? (
             <ResponsiveContainer width="100%" height={300}>
               <PieChart>
@@ -152,22 +209,35 @@ const HODDashboard: React.FC = () => {
             </ResponsiveContainer>
           ) : (
             <div className="flex items-center justify-center h-64 text-gray-500">
+<<<<<<< HEAD
               <p>No grades data available</p>
+=======
+              <p>{t('no_grades_data')}</p>
+>>>>>>> i18n-feature
             </div>
           )}
         </div>
 
         {/* Performance Trend */}
         <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 lg:col-span-2">
+<<<<<<< HEAD
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Department Performance Trend</h3>
+=======
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('dept_performance_trend')}</h3>
+>>>>>>> i18n-feature
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={performanceTrend}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="month" />
               <YAxis />
               <Tooltip />
+<<<<<<< HEAD
               <Line type="monotone" dataKey="average" stroke="#3B82F6" strokeWidth={3} name="Average Marks" />
               <Line type="monotone" dataKey="attendance" stroke="#10B981" strokeWidth={3} name="Attendance %" />
+=======
+              <Line type="monotone" dataKey="average" stroke="#3B82F6" strokeWidth={3} name={t('avg_marks')} />
+              <Line type="monotone" dataKey="attendance" stroke="#10B981" strokeWidth={3} name={t('attendance_percent')} />
+>>>>>>> i18n-feature
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -175,9 +245,14 @@ const HODDashboard: React.FC = () => {
 
       {/* Department Overview */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<<<<<<< HEAD
         {/* Teachers Overview */}
         <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Department Teachers</h3>
+=======
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('dept_teachers')}</h3>
+>>>>>>> i18n-feature
           <div className="space-y-3">
             {departmentTeachers.map(teacher => {
               const teacherSubjects = departmentSubjects.filter(s => s.teacherId === teacher.id);
@@ -187,7 +262,11 @@ const HODDashboard: React.FC = () => {
                     <div>
                       <h4 className="font-medium text-gray-900 dark:text-white">{teacher.name}</h4>
                       <p className="text-sm text-gray-500 dark:text-gray-400">
+<<<<<<< HEAD
                         {teacher.email} • {teacherSubjects.length} subjects
+=======
+                        {teacher.email} • {teacherSubjects.length} {t('subjects')}
+>>>>>>> i18n-feature
                       </p>
                     </div>
                     <div className="text-right">
@@ -202,40 +281,62 @@ const HODDashboard: React.FC = () => {
           </div>
         </div>
 
+<<<<<<< HEAD
         {/* Quick Actions & Alerts */}
         <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions & Alerts</h3>
           <div className="space-y-4">
             {/* Pending Grievances Alert */}
+=======
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('quick_actions_alerts')}</h3>
+          <div className="space-y-4">
+>>>>>>> i18n-feature
             {pendingGrievances > 0 && (
               <div className="p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
                 <div className="flex items-center space-x-3">
                   <MessageSquare className="h-5 w-5 text-red-600" />
                   <div>
                     <p className="text-sm font-medium text-red-800 dark:text-red-200">
+<<<<<<< HEAD
                       {pendingGrievances} Pending Grievances
                     </p>
                     <p className="text-xs text-red-600 dark:text-red-300">Requires immediate attention</p>
+=======
+                      {pendingGrievances} {t('pending_grievances')}
+                    </p>
+                    <p className="text-xs text-red-600 dark:text-red-300">{t('requires_immediate_attention')}</p>
+>>>>>>> i18n-feature
                   </div>
                 </div>
               </div>
             )}
 
+<<<<<<< HEAD
             {/* Low Attendance Alert */}
+=======
+>>>>>>> i18n-feature
             {attendancePercentage < 75 && (
               <div className="p-4 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800">
                 <div className="flex items-center space-x-3">
                   <UserCheck className="h-5 w-5 text-yellow-600" />
                   <div>
                     <p className="text-sm font-medium text-yellow-800 dark:text-yellow-200">
+<<<<<<< HEAD
                       Low Department Attendance
                     </p>
                     <p className="text-xs text-yellow-600 dark:text-yellow-300">Current: {attendancePercentage}% (Target: 75%)</p>
+=======
+                      {t('low_dept_attendance')}
+                    </p>
+                    <p className="text-xs text-yellow-600 dark:text-yellow-300">{t('current')}: {attendancePercentage}% ({t('target')}: 75%)</p>
+>>>>>>> i18n-feature
                   </div>
                 </div>
               </div>
             )}
 
+<<<<<<< HEAD
             {/* Quick Action Buttons */}
             <div className="grid grid-cols-2 gap-3">
               <button className="p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors">
@@ -245,6 +346,16 @@ const HODDashboard: React.FC = () => {
               <button className="p-3 rounded-lg bg-green-50 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors">
                 <TrendingUp className="h-5 w-5 text-green-600 mx-auto mb-1" />
                 <p className="text-xs text-green-800 dark:text-green-200">Reports</p>
+=======
+            <div className="grid grid-cols-2 gap-3">
+              <button className="p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors">
+                <Settings className="h-5 w-5 text-blue-600 mx-auto mb-1" />
+                <p className="text-xs text-blue-800 dark:text-blue-200">{t('settings')}</p>
+              </button>
+              <button className="p-3 rounded-lg bg-green-50 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors">
+                <TrendingUp className="h-5 w-5 text-green-600 mx-auto mb-1" />
+                <p className="text-xs text-green-800 dark:text-blue-200">{t('reports')}</p>
+>>>>>>> i18n-feature
               </button>
             </div>
           </div>
@@ -253,23 +364,35 @@ const HODDashboard: React.FC = () => {
 
       {/* Recent Activity */}
       <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
+<<<<<<< HEAD
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Recent Department Activity</h3>
+=======
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('recent_dept_activity')}</h3>
+>>>>>>> i18n-feature
         <div className="space-y-4">
           <div className="flex items-center space-x-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-700">
             <div className="h-8 w-8 bg-green-500 rounded-full flex items-center justify-center">
               <Users className="h-4 w-4 text-white" />
             </div>
             <div>
+<<<<<<< HEAD
               <p className="text-sm font-medium text-gray-900 dark:text-white">New student enrollment</p>
               <p className="text-xs text-gray-500 dark:text-gray-400">5 new students joined {currentUser?.department} Department</p>
             </div>
             <span className="text-xs text-gray-500 dark:text-gray-400">2 hours ago</span>
+=======
+              <p className="text-sm font-medium text-gray-900 dark:text-white">{t('activity_new_enrollment')}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{t('activity_new_enrollment_desc', { dept: currentUser?.department })}</p>
+            </div>
+            <span className="text-xs text-gray-500 dark:text-gray-400">2 {t('hours_ago')}</span>
+>>>>>>> i18n-feature
           </div>
           <div className="flex items-center space-x-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-700">
             <div className="h-8 w-8 bg-blue-500 rounded-full flex items-center justify-center">
               <Award className="h-4 w-4 text-white" />
             </div>
             <div>
+<<<<<<< HEAD
               <p className="text-sm font-medium text-gray-900 dark:text-white">Results approved</p>
               <p className="text-xs text-gray-500 dark:text-gray-400">Semester 5 results approved for publication</p>
             </div>
@@ -284,6 +407,12 @@ const HODDashboard: React.FC = () => {
               <p className="text-xs text-gray-500 dark:text-gray-400">Advanced Algorithms assigned to Prof. Kumar</p>
             </div>
             <span className="text-xs text-gray-500 dark:text-gray-400">1 day ago</span>
+=======
+              <p className="text-sm font-medium text-gray-900 dark:text-white">{t('activity_results_approved')}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{t('activity_results_approved_desc')}</p>
+            </div>
+            <span className="text-xs text-gray-500 dark:text-gray-400">5 {t('hours_ago')}</span>
+>>>>>>> i18n-feature
           </div>
         </div>
       </div>
