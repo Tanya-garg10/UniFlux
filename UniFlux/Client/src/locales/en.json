@@ -1,0 +1,11 @@
+{
+  "dashboard": "Dashboard",
+  "students": "Students",
+  "teachers": "Teachers",
+  "timetable": "Timetable",
+  "results": "Results",
+  "notices": "Notices",
+  "grievances": "Grievances",
+  "settings": "Settings",
+  "logout": "Logout"
+}
